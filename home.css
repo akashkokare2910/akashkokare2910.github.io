@@ -56,7 +56,7 @@ time { white-space: nowrap; }
 .display { font-family: var(--display); }
 h1, h2, h3, .essay-title, .footer h2 { font-variation-settings: "SOFT" 100, "WONK" 1; }
 
-/* ---------- Hero: the Tide field ---------- */
+/* ---------- Hero: the brand field ---------- */
 .hero { background: var(--tide); color: var(--foam); padding-bottom: 36px; overflow: hidden; }
 .topnav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; padding-bottom: 8px; }
 .wordmark { font: 800 26px/1 var(--display); letter-spacing: -0.04em; color: var(--foam); text-decoration: none; font-variation-settings: "SOFT" 100, "WONK" 1; }
@@ -147,7 +147,7 @@ h1, h2, h3, .essay-title, .footer h2 { font-variation-settings: "SOFT" 100, "WON
 /* ---------- Sections and bento cards ---------- */
 .section { padding-top: 104px; }
 .section-head h2 { margin: 0; font: 800 clamp(42px, 6vw, 78px)/0.95 var(--display); letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
-.section-head p { margin: 14px 0 0; max-width: 54ch; font-size: 17px; color: var(--ink-2); }
+.section-head p { margin: 14px 0 0; max-width: 54ch; font-size: 17px; color: var(--ink-2); text-wrap: balance; }
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
 .span-5 { grid-column: span 5; }
 .span-6 { grid-column: span 6; }
@@ -285,7 +285,7 @@ h1, h2, h3, .essay-title, .footer h2 { font-variation-settings: "SOFT" 100, "WON
 .essay-title { font: 700 clamp(26px, 2.6vw, 34px)/1.1 var(--display); letter-spacing: -0.015em; }
 .essay-dek { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
 
-/* Photos: a deck of instant prints on the Tide field. Each top print develops from dots. */
+/* Photos: a deck of instant prints on the brand field. Each top print develops from dots. */
 .darkroom { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 34px; padding: 64px 64px 68px; border-radius: 28px; background: var(--tide); color: var(--foam); overflow: hidden; }
 .deck { display: grid; grid-template-columns: minmax(0, 1fr); justify-self: center; width: min(100%, 500px); min-width: 0; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; border-radius: 6px; }
 .deck:active { cursor: grabbing; }
@@ -329,7 +329,7 @@ h1, h2, h3, .essay-title, .footer h2 { font-variation-settings: "SOFT" 100, "WON
 .log-list a { color: var(--accent); }
 .log-more summary { min-height: 44px; display: flex; align-items: center; border-top: 1px solid var(--line); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 
-/* Footer: back to the Tide field */
+/* Footer: back to the brand field */
 .footer { margin-top: 112px; padding: 84px 0 44px; background: var(--tide); color: var(--foam); }
 .footer h2 { margin: 0; font: 800 clamp(64px, 11vw, 150px)/0.86 var(--display); letter-spacing: -0.045em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
 .footer-lede { margin: 34px 0 0; font-size: 17px; color: var(--foam-2); }
@@ -400,6 +400,8 @@ h1, h2, h3, .essay-title, .footer h2 { font-variation-settings: "SOFT" 100, "WON
 @media (pointer: coarse) {
   .chip, .hf-toggle, .copy, .version button { min-height: 44px; }
   .hero-links > a { padding: 10px 0; }
+  .pulse-numbers summary { min-height: 44px; }
+  .footer-mail a { display: inline-block; padding: 9px 0; }
   .footer-links a { display: inline-block; padding: 10px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
