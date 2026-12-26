@@ -1,0 +1,19 @@
+{
+  "name": "Akash Kokare",
+  "short_name": "Akash Kokare",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png?v=ae37b946",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png?v=98b9a09d",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#3a1541",
+  "background_color": "#3a1541",
+  "display": "browser"
+}

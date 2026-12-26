@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f4f1">
-<title>One GPU, eleven model families · Akash Kokare</title>
+<meta name="theme-color" content="#3a1541">
+<title>Eleven model families on one GPU, and the promise we didn’t make · Akash Kokare</title>
 <meta name="description" content="What a single GPU can serve across eleven forecasting model families, and the promise the measurements ruled out.">
 <meta name="author" content="Akash Kokare">
 <link rel="canonical" href="https://akashkokare.com/notes/one-gpu.html">
@@ -16,69 +16,120 @@
 <meta property="og:image" content="https://akashkokare.com/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="date" content="2026-10-28">
-<link rel="icon" type="image/png" href="../assets/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Eleven model families on one GPU, and the promise we didn’t make", "description": "What a single GPU can serve across eleven forecasting model families, and the promise the measurements ruled out.", "datePublished": "2026-10-28", "dateModified": "2026-12-26", "url": "https://akashkokare.com/notes/one-gpu.html", "mainEntityOfPage": "https://akashkokare.com/notes/one-gpu.html", "image": "https://akashkokare.com/assets/og-card.png", "author": {"@type": "Person", "name": "Akash Kokare", "url": "https://akashkokare.com/"}}</script>
+<link rel="icon" href="/favicon.ico?v=86298cc2" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=199295ae">
+<link rel="manifest" href="/site.webmanifest?v=458e769b">
+<link rel="preload" as="font" type="font/woff2" href="/assets/Fraunces.woff2" crossorigin>
+<link rel="stylesheet" href="/home.css?v=14">
+<link rel="stylesheet" href="/notes.css?v=2">
 </head>
-<body>
+<body class="note-page">
 <a class="skip" href="#main">Skip to content</a>
-<p class="crumb frame"><a href="../">Akash Kokare</a><span>/</span><a href="../#notes">Notes</a></p>
+<header class="note-cover">
+  <nav class="topnav frame" aria-label="Site">
+    <a class="wordmark" href="/" aria-label="Akash Kokare, home">ak</a>
+    <ul>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#tools">Tools</a></li>
+      <li><a href="/#notes">Writing</a></li>
+      <li><a href="/#photos">Photos</a></li>
+    </ul>
+  </nav>
+  <div class="note-head">
+    <p class="note-kicker"><span class="nobr">Engineering note ·</span> <span class="nobr"><time datetime="2026-10-28">28 October 2026</time> ·</span> <span class="nobr">Birla AI Labs ·</span> <span class="nobr">3 min read</span></p>
+    <h1>Eleven model families on one GPU, and the promise we didn’t make</h1>
+    <p class="note-dek">Before setting customer limits for our forecasting API, I put a stopwatch on one GPU. The numbers ruled out the promise we had in mind.</p>
+  </div>
+</header>
 
-<main id="main" class="note">
-  <p class="note-meta">Engineering note · 28 October 2026 · Birla AI Labs</p>
-  <h1>Eleven model families on one GPU, and the promise we didn’t make</h1>
-  <p class="dek">Before setting customer limits for our forecasting API, I measured what one GPU can actually serve. The numbers ruled out the target we had in mind.</p>
+<main id="main">
+  <section class="note-short" aria-labelledby="short-title">
+    <div>
+      <h2 id="short-title">In short</h2>
+      <ol>
+        <li>The target we had in mind: 50 maximum-size forecasts in under a minute.</li>
+        <li>On one GPU, three of seven models went past a minute on their largest valid request, and one timed out at five.</li>
+        <li>So we didn’t make the promise. Along the way I fixed a memory guard that refused safe work, and made Yug load the same way every time.</li>
+      </ol>
+    </div>
+  </section>
 
-  <div class="note-body">
+  <article class="note-body">
     <h2>One GPU is one slot</h2>
-    <p>More workers don’t create more GPU. They queue for the same one, and each extra model process duplicates the weights in memory. Capacity planning starts from a single execution slot.</p>
+    <p>More workers don’t create more GPU. They queue for the same one, and every extra model process loads its own copy of the weights. So capacity planning starts from a single execution slot, not from the number of workers.</p>
 
-    <h2>The target, against the measurements</h2>
-    <p>The proposal was 50 maximum-size forecasts in under a minute. I ran the largest valid request for each model.</p>
-    <figure class="evidence">
+    <h2>Fifty in a minute, against the stopwatch</h2>
+    <p>The proposal was 50 maximum-size forecasts in under a minute. So I ran the largest valid request each model accepts, and timed it.</p>
+    <figure class="note-figure" aria-labelledby="fig-bars">
+      <h3 class="fig-title" id="fig-bars">Three of seven models miss a <span class="nobr">60-second</span> target on one GPU</h3>
       <div class="bars">
         <ol class="bar-list">
-          <li style="--v:15.02%"><span class="bar-name">Chronos-2 base <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">18.5 s</span></span></li>
-          <li style="--v:17.41%"><span class="bar-name">TimesFM 200M <em>warm ×26</em></span><span class="track"><i class="bar"></i><span class="val">20.4 s</span></span></li>
-          <li style="--v:24.26%"><span class="bar-name">Yug <em>cold, uncached</em></span><span class="track"><i class="bar"></i><span class="val">27.0 s</span></span></li>
-          <li style="--v:35.69%"><span class="bar-name">Chronos large <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">43.1 s</span></span></li>
-          <li class="over" style="--v:44.96%"><span class="bar-name">Chronos tiny <em>warm ×100</em></span><span class="track"><i class="bar"></i><span class="val">63.0 s</span></span></li>
-          <li class="over" style="--v:60.74%"><span class="bar-name">TimesFM 200M <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">120 s</span></span></li>
-          <li class="over" style="--v:83.08%"><span class="bar-name">TabPFN-TS <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">&gt; 300 s</span></span></li>
+          <li style="--v:15.02%"><span class="bar-name"><span class="nobr">Chronos-2</span> base <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">18.5 s</span></span></span></li>
+          <li style="--v:17.41%"><span class="bar-name">TimesFM 200M <em>warm ×26</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">20.4 s</span></span></span></li>
+          <li style="--v:24.26%"><span class="bar-name">Yug <em>cold, uncached</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">27.0 s</span></span></span></li>
+          <li style="--v:35.69%"><span class="bar-name">Chronos large <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">43.1 s</span></span></span></li>
+          <li class="over" style="--v:44.96%"><span class="bar-name">Chronos tiny <em>warm ×100</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">63.0 s</span></span></span></li>
+          <li class="over" style="--v:60.74%"><span class="bar-name">TimesFM 200M <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">120 s</span></span></span></li>
+          <li class="over" style="--v:83.08%"><span class="bar-name"><span class="nobr">TabPFN-TS</span> <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">&gt; <span class="nobr">300 s</span></span></span></li>
         </ol>
-        <div class="bar-axis" aria-hidden="true"><span class="bar-name"></span><span class="track"><span style="--t:0%">10 s</span><span style="--t:26.86%">30</span><span class="ref-tick" style="--t:43.77%">60</span><span style="--t:60.7%">120</span><span style="--t:83.08%">300</span></span></div>
+        <div class="bar-axis" aria-hidden="true"><span class="bar-name"></span><span class="track"><span style="--t:0%"><span class="nobr">10 s</span></span><span style="--t:26.86%">30</span><span class="ref-tick" style="--t:43.77%">60</span><span style="--t:60.7%">120</span><span style="--t:83.08%">300</span></span></div>
       </div>
-      <figcaption>Largest valid request per model. Log scale; the line is the proposed 60-second target.</figcaption>
+      <figcaption>Largest valid request per model, in seconds, on a log scale. The dashed line is the proposed <span class="nobr">60-second</span> target.</figcaption>
     </figure>
-    <p>A single request could take two minutes, and one model timed out at five. <strong>We didn’t make the promise.</strong> Existing limits stay in place until there is evidence for a better number.</p>
+    <p>A single request could take two minutes, and one model timed out at five. Fifty of them inside a minute wasn’t close. <strong>We didn’t make the promise.</strong> The existing limits stay in place until there is evidence for a better number.</p>
 
     <h2>The memory guard that cried wolf</h2>
-    <p>Admission control refuses a model load that would run out of memory. After a few loads it began refusing safe work. It was counting the kernel’s file cache, left behind by reading checkpoints, as memory in use. That cache is reclaimed on demand, and it was most of what the guard saw. The fix counts only memory that can’t be reclaimed.</p>
+    <p>Admission control refuses a model load that would run the machine out of memory. After a few loads, it started refusing safe work too. It was counting the kernel’s file cache, left behind by reading checkpoints, as memory in use. The kernel reclaims that cache on demand, and it was most of what the guard saw. The fix counts only memory that can’t be reclaimed.</p>
 
     <h2>Loading Yug the same way every time</h2>
-    <p>One on-demand download of <a href="https://huggingface.co/birlaailabs/yug">Yug</a>, the lab’s model, failed in testing. So the checkpoint is now pinned to one version, verified by hash, and cached at deploy time. If the cache is missing, the service refuses to start instead of downloading mid-request.</p>
-    <div class="table-wrap">
+    <p>In testing, one on-demand download of <a href="https://huggingface.co/birlaailabs/yug">Yug</a>, the lab’s model, failed. A forecast shouldn’t depend on a download working halfway through a request. So the checkpoint is now pinned to one version, verified by hash and cached at deploy time. If the cache is missing, the service refuses to start instead of downloading mid-request.</p>
+    <div class="note-table">
       <table>
-        <thead><tr><th>Yug, after pinning and caching</th><th class="num">Time</th></tr></thead>
+        <thead><tr><th scope="col">Yug, after pinning and caching</th><th scope="col" class="num">Time</th></tr></thead>
         <tbody>
-          <tr><td>First request, model not loaded</td><td class="num">7.2 s</td></tr>
-          <tr><td>Next requests</td><td class="num">0.10 s</td></tr>
+          <tr><td>First request, model not loaded</td><td class="num"><span class="nobr">7.2 s</span></td></tr>
+          <tr><td>Next requests</td><td class="num"><span class="nobr">0.10 s</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p>Nearly all of the cold time is loading. What decides capacity is which models stay in memory, not how fast one forecast runs.</p>
+    <p>Nearly all of the cold time is loading. <strong>What decides capacity is which models stay in memory</strong>, not how fast one forecast runs.</p>
 
-    <h2>Limits</h2>
-    <ul>
-      <li>Most rows are single runs, not tail latencies.</li>
-      <li>Measured in an isolated copy of production, not under real traffic. A new image or model version needs fresh numbers.</li>
+    <h2>Where this sits</h2>
+    <p>This is one part of the serving layer I built for the API: model loading that checks free memory first, admission by request size and deadline, fair scheduling so one heavy user can’t starve the rest, and background jobs for forecasts too large to answer directly.</p>
+
+    <section class="note-limits" aria-labelledby="limits">
+      <h2 id="limits">What this doesn’t show</h2>
+      <ul>
+        <li>Most rows are single runs, not tail latencies.</li>
+        <li>It was measured in an isolated copy of production, not under real traffic. A new image or model version needs fresh numbers.</li>
+      </ul>
+    </section>
+  </article>
+
+  <nav class="note-next" aria-label="Next note">
+    <a class="card card-paper essay" href="/notes/null-agent-audit.html">
+      <span class="essay-meta"><span class="nobr"><b>Next note</b> ·</span> <span class="nobr"><time datetime="2026-09-30">30 September 2026</time> ·</span> <span class="nobr">Research note</span></span>
+      <span class="essay-title">An agent that does nothing passed 40% of my benchmark</span>
+      <span class="essay-dek">A benchmark means something only if an agent with no ability scores zero. Mine didn’t. I sent six do-nothing agents at it, then closed the hole they found.</span>
+    </a>
+  </nav>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="frame">
+    <h2>Say hi</h2>
+    <p class="footer-lede">Questions about serving models, or a number that looks wrong? Email me.</p>
+    <p class="footer-mail"><a href="mailto:akashkokare.in@gmail.com">akashkokare.in@gmail.com</a></p>
+    <ul class="footer-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="https://github.com/akashkokare2910">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a></li>
+      <li><a href="/Akash_Kokare_AI_Engineer.pdf">CV, PDF</a></li>
+      <li><a href="https://cal.com/akash-kokare/30min">Book 30 minutes</a></li>
     </ul>
   </div>
-
-  <div class="note-foot">
-    <a href="../">← Akash Kokare</a>
-    <a href="mailto:akashkokare.in@gmail.com">Questions? Email me</a>
-  </div>
-</main>
+</footer>
 </body>
 </html>

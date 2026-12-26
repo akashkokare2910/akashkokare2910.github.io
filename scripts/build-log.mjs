@@ -21,6 +21,15 @@ const cache = await readFile(cachePath, "utf8").then(JSON.parse).catch(() => ({ 
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const code = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+// Values, dates and model names stay on one line (60-second, 26 Oct 2025, 7.2 s, 8 of 20, GPT-4o-mini),
+// the same rule the page builders apply to the rest of the page. Text only, never inside a tag.
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
+const WHOLE = new RegExp(
+  `(?<![\\w-])(?:\\d{1,2} (?:${MONTHS}) \\d{4}|(?:${MONTHS}) \\d{4}|\\d+(?:[.,]\\d+)* (?:s|ms|GB|MB|KB)|\\d+ of \\d+|[A-Za-z][\\w^@]* = \\d+(?:[.,]\\d+)*%?` +
+    `|\\d+(?:[.,]\\d+)*[A-Za-z]?-[a-z]+|[A-Za-z]+-\\d\\w*(?:\\.\\w+)*(?:-[A-Za-z]+)*|TabPFN-TS)(?![\\w’'-])`,
+  "g",
+);
+const keepWhole = (html) => html.split(/(<[^>]*>)/).map((p) => (p.startsWith("<") ? p : p.replace(WHOLE, '<span class="nobr">$&</span>'))).join("");
 const day = (iso) => iso.slice(0, 10);
 
 async function getJson(url) {
@@ -98,7 +107,7 @@ const label = (e) => {
   const [y, m, d] = e.date.split("-").map(Number);
   return e.precision === "month" ? `${months[m - 1]} ${y}` : `${d} ${months[m - 1]} ${y}`;
 };
-const li = (e) => `      <li><time datetime="${e.precision === "month" ? e.date.slice(0, 7) : e.date}">${label(e)}</time><span class="kind">${e.kind}</span><p>${e.html}</p></li>`;
+const li = (e) => `      <li><time datetime="${e.precision === "month" ? e.date.slice(0, 7) : e.date}">${label(e)}</time><span class="kind">${e.kind}</span><p>${keepWhole(e.html)}</p></li>`;
 const shown = all.slice(0, config.visible);
 const rest = all.slice(config.visible);
 const block = [

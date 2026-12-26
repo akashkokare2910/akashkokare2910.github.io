@@ -37,7 +37,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r index.html 404.html robots.txt sitemap.xml styles.css app.js assets notes Akash_Kokare_AI_Engineer.pdf _site/
+          cp -r index.html 404.html robots.txt sitemap.xml favicon.ico site.webmanifest styles.css home.css notes.css app.js assets notes Akash_Kokare_AI_Engineer.pdf _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
