@@ -1,8 +1,9 @@
 name: Build and deploy
 
-# Rebuilds the Log from public activity every morning (08:00 IST), on every push to
-# main, and on demand. Nothing is committed back: the Log is rendered into the
-# deployed artifact only, and log.manual.json stays the source for private work.
+# Rebuilds the Log from public activity once a day (scheduled for 08:00 IST; GitHub
+# often starts scheduled runs hours late), on every push to main, and on demand.
+# Nothing is committed back: the Log is rendered into the deployed artifact only,
+# and log.manual.json stays the source for private work.
 on:
   push:
     branches: [main]
@@ -26,10 +27,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
+          package-manager-cache: false
       - name: Build the Log
         run: node scripts/build-log.mjs
         env:
@@ -38,9 +40,9 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html 404.html robots.txt sitemap.xml favicon.ico site.webmanifest styles.css home.css notes.css app.js assets notes Akash_Kokare_AI_Engineer.pdf _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

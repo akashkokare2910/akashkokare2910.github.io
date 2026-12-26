@@ -125,12 +125,12 @@ const swap = (html, name, body) => {
   return html.replace(re, `$1\n    ${body}\n    $2`);
 };
 index = swap(index, "log", block);
-// Hugging Face stats for the Yug card; on failure the last rendered numbers stay.
+// Hugging Face stats for the Yug card (the API's downloads cover the last 30 days); on failure the last rendered numbers stay.
 if (!offline && config.huggingface) {
   try {
     const m = await getJson(`https://huggingface.co/api/models/${config.huggingface}`);
     const n = (x) => Number(x).toLocaleString("en-US");
-    index = index.replace(/(<!-- hf:stats:start -->)[\s\S]*?(<!-- hf:stats:end -->)/, `$1${n(m.downloads)} downloads · ${n(m.likes)} likes$2`);
+    index = index.replace(/(<!-- hf:stats:start -->)[\s\S]*?(<!-- hf:stats:end -->)/, `$1${n(m.downloads)} downloads last month · ${n(m.likes)} likes$2`);
   } catch (err) {
     console.warn(`log: huggingface failed (${err.message}); keeping last numbers`);
   }
