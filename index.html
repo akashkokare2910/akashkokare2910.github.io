@@ -60,7 +60,7 @@
 <link rel="icon" href="/favicon.ico?v=86298cc2" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=199295ae">
 <link rel="manifest" href="/site.webmanifest?v=458e769b">
-<link rel="stylesheet" href="home.css?v=15">
+<link rel="stylesheet" href="home.css?v=16">
 <script src="app.js?v=19" defer></script>
 </head>
 <body class="home">
@@ -68,7 +68,6 @@
 
 <header class="hero" id="top">
   <nav class="topnav frame" aria-label="Sections">
-    <a class="wordmark" href="#top" aria-label="Akash Kokare, back to top">ak</a>
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#research">Research</a></li>
@@ -83,32 +82,17 @@
       <h1 id="hero-title"><span>Akash</span> <span>Kokare</span></h1>
       <p class="hero-role">AI engineer at Birla AI Labs · Mumbai</p>
       <p class="hero-lede">I put time-series foundation models into production, and I test whether AI agents do what they claim.</p>
-      <p class="hero-bio">I started our public forecasting API and built the serving layer behind it: eleven model families, the lab’s own Yug among them, used by our app, by developers, and by Claude and ChatGPT. On my own time I audit agent benchmarks, starting with mine: <a href="#research">an agent doing nothing passed 40% of it</a>.</p>
+      <ul class="hero-proof">
+        <li>Claude and ChatGPT call the forecasting API I started.</li>
+        <li>An agent doing nothing passed 40% of my own benchmark.</li>
+      </ul>
       <div class="hero-actions">
         <a class="btn btn-amber" href="mailto:akashkokare.in@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="Akash_Kokare_AI_Engineer.pdf">CV, PDF</a>
-        <a class="btn btn-ghost" href="https://cal.com/akash-kokare/30min">Book 30 minutes</a>
-      </div>
-      <div class="hero-links">
-        <a href="https://github.com/akashkokare2910">GitHub</a>
-        <a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a>
-        <a class="mono" href="https://yug.birlaailabs.com/">yug.birlaailabs.com</a>
-        <div class="hf">
-          <button type="button" class="ref hf-toggle" aria-expanded="false" aria-controls="yug-card">Yug model card<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="hf-card" id="yug-card" role="region" aria-label="Yug model card" hidden>
-            <div class="hf-head"><span class="hf-id">birlaailabs/yug</span><span class="hf-src">Hugging Face</span></div>
-            <p class="hf-desc">A time-series foundation model for zero-shot probabilistic forecasting, built by Birla AI Labs. One checkpoint forecasts a series it has never seen, with or without covariates.</p>
-            <dl class="hf-facts">
-              <div><dt>Parameters</dt><dd>271.8M</dd></div>
-              <div><dt>Context</dt><dd>up to 2,048 points</dd></div>
-              <div><dt>Output</dt><dd>9 quantiles, 0.1–0.9</dd></div>
-              <div><dt>GIFT-Eval</dt><dd>CRPS 0.529 · MASE 0.744</dd></div>
-              <div><dt>Licence</dt><dd>CC BY-NC 4.0</dd></div>
-              <div><dt>Hub</dt><dd><!-- hf:stats:start -->302 downloads last month · 20 likes<!-- hf:stats:end --></dd></div>
-            </dl>
-            <div class="hf-foot"><span>I serve it in production.</span><a href="https://huggingface.co/birlaailabs/yug">Open on Hugging Face ↗</a></div>
-          </div>
-        </div>
+        <ul class="hero-links">
+          <li><a href="Akash_Kokare_AI_Engineer.pdf">CV</a></li>
+          <li><a href="https://github.com/akashkokare2910">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a></li>
+        </ul>
       </div>
     </div>
     <figure class="face">
@@ -136,7 +120,7 @@
       <div class="pulse-ticks" aria-hidden="true"><span class="pulse-tick" style="left:13.29%"><span class="nobr">Jan 2026</span></span><span class="pulse-tick" style="left:31.15%"><span class="nobr">Apr 2026</span></span><span class="pulse-tick" style="left:49.21%"><span class="nobr">Jul 2026</span></span><span class="pulse-tick" style="left:67.46%"><span class="nobr">Oct 2026</span></span><span class="pulse-tick" style="left:85.71%"><span class="nobr">Jan 2027</span></span></div>
     </div>
     <figcaption>
-      <p>Unique commits I made to Birla AI Labs repositories, by week ending Sunday, <span class="nobr">26 Oct 2025</span> to <span class="nobr">20 Dec 2026</span>. The forecast is Yug’s, made through our forecasting API on <span class="nobr">25 Dec 2026</span>: the band is its 80% range, the dashed line its median.</p>
+      <p>Unique commits I made to Birla AI Labs repositories, by week ending Sunday, <span class="nobr">26 Oct 2025</span> to <span class="nobr">20 Dec 2026</span>. Yug made the forecast through our API on <span class="nobr">25 Dec 2026</span>.</p>
       <details class="pulse-numbers">
         <summary>See the numbers</summary>
         <div class="table-scroll" role="region" aria-label="Weekly commits and forecast" tabindex="0">
@@ -258,7 +242,22 @@
           </div>
           <figcaption class="fig-src">Largest request each model accepts, seconds, log scale · Source: our capacity measurements, <span class="nobr">Oct 2026</span></figcaption>
         </figure>
-        <p class="refs"><a class="chip" href="notes/one-gpu.html">Read the note</a><a class="chip ext" href="https://huggingface.co/birlaailabs/yug">Yug model</a></p>
+        <div class="refs"><a class="chip" href="notes/one-gpu.html">Read the note</a><div class="hf">
+          <button type="button" class="chip hf-toggle" aria-expanded="false" aria-controls="yug-card">Yug model card<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="hf-card" id="yug-card" role="region" aria-label="Yug model card" hidden>
+            <div class="hf-head"><span class="hf-id">birlaailabs/yug</span><span class="hf-src">Hugging Face</span></div>
+            <p class="hf-desc">A time-series foundation model for zero-shot probabilistic forecasting, built by Birla AI Labs. One checkpoint forecasts a series it has never seen, with or without covariates.</p>
+            <dl class="hf-facts">
+              <div><dt>Parameters</dt><dd>271.8M</dd></div>
+              <div><dt>Context</dt><dd>up to 2,048 points</dd></div>
+              <div><dt>Output</dt><dd>9 quantiles, 0.1–0.9</dd></div>
+              <div><dt>GIFT-Eval</dt><dd>CRPS 0.529 · MASE 0.744</dd></div>
+              <div><dt>Licence</dt><dd>CC BY-NC 4.0</dd></div>
+              <div><dt>Hub</dt><dd><!-- hf:stats:start -->302 downloads last month · 20 likes<!-- hf:stats:end --></dd></div>
+            </dl>
+            <div class="hf-foot"><span>I serve it in production.</span><a href="https://huggingface.co/birlaailabs/yug">Open on Hugging Face ↗</a></div>
+          </div>
+        </div></div>
       </article>
 
       <article class="card card-tide span-5" aria-labelledby="c-mcp">
