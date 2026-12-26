@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f4f1">
+<meta name="theme-color" content="#3a1541">
 <title>Akash Kokare · AI engineer at Birla AI Labs</title>
 <meta name="description" content="Akash Kokare is an AI engineer at Birla AI Labs in Mumbai. He puts time-series foundation models into production and tests whether AI agents do what they claim.">
 <meta name="author" content="Akash Kokare">
@@ -46,7 +46,7 @@
   ]
 }
 </script>
-<link rel="preload" as="font" type="font/woff2" href="assets/SourceSerif4.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/Fraunces.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/Inter.woff2" crossorigin>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Akash Kokare, AI engineer">
@@ -57,25 +57,42 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Akash Kokare. A 20-case agent benchmark grid with the 8 cases an agent doing nothing passes marked in red.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=14">
-<script src="app.js?v=14" defer></script>
+<link rel="icon" href="/favicon.ico?v=86298cc2" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=199295ae">
+<link rel="manifest" href="/site.webmanifest?v=458e769b">
+<link rel="stylesheet" href="home.css?v=14">
+<script src="app.js?v=19" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<main id="main" class="frame">
+<header class="hero" id="top">
+  <nav class="topnav frame" aria-label="Sections">
+    <a class="wordmark" href="#top" aria-label="Akash Kokare, back to top">ak</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#notes">Writing</a></li>
+      <li><a href="#photos">Photos</a></li>
+    </ul>
+  </nav>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-main">
-      <h1 id="hero-title">Akash Kokare</h1>
-      <p class="role-line">AI engineer at <strong>Birla AI Labs</strong> · Mumbai</p>
-      <p class="lede">I put time-series foundation models into production, and I test whether AI agents do what they claim.</p>
-      <p class="hero-sub">At Birla AI Labs I started our public forecasting API and built the serving layer behind it. Eleven model families, the lab’s own Yug among them, answer our app, developers, and Claude and ChatGPT through it. Before we promised customers any limits, I measured what one GPU could actually serve.</p>
-      <p class="hero-sub">On my own time I audit agent benchmarks, starting with my own: <a href="#research">an agent doing nothing passed 40% of it</a>.</p>
-      <div class="hero-refs">
-        <a class="ref ext mono" href="https://api.oab-forecasting.com/">api.oab-forecasting.com</a>
+  <div class="hero-grid frame">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span>Akash</span> <span>Kokare</span></h1>
+      <p class="hero-role">AI engineer at Birla AI Labs · Mumbai</p>
+      <p class="hero-lede">I put time-series foundation models into production, and I test whether AI agents do what they claim.</p>
+      <p class="hero-bio">I started our public forecasting API and built the serving layer behind it: eleven model families, the lab’s own Yug among them, used by our app, by developers, and by Claude and ChatGPT. On my own time I audit agent benchmarks, starting with mine: <a href="#research">an agent doing nothing passed 40% of it</a>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="mailto:akashkokare.in@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="Akash_Kokare_AI_Engineer.pdf">CV, PDF</a>
+        <a class="btn btn-ghost" href="https://cal.com/akash-kokare/30min">Book 30 minutes</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/akashkokare2910">GitHub</a>
+        <a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a>
+        <a class="mono" href="https://yug.birlaailabs.com/">yug.birlaailabs.com</a>
         <div class="hf">
           <button type="button" class="ref hf-toggle" aria-expanded="false" aria-controls="yug-card">Yug model card<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="hf-card" id="yug-card" role="region" aria-label="Yug model card" hidden>
@@ -94,213 +111,373 @@
         </div>
       </div>
     </div>
-    <aside class="id-card" aria-label="Contact">
-      <div class="photo"><img src="assets/akash-kokare.jpg" width="152" height="190" alt="Akash Kokare"></div>
-      <ul class="contact">
-        <li><a class="local" href="mailto:akashkokare.in@gmail.com">Email</a></li>
-        <li><a href="https://github.com/akashkokare2910">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a></li>
-        <li><a class="local" href="Akash_Kokare_AI_Engineer.pdf">CV, PDF</a></li>
-        <li><a href="https://cal.com/akash-kokare/30min">Book 30 minutes</a></li>
-      </ul>
-    </aside>
-  </section>
+    <figure class="face">
+      <canvas id="face" role="img" aria-label="Akash’s face drawn in dots. Move over it and the dots scatter."></canvas>
+      <img class="face-photo" src="assets/akash-kokare.jpg" width="640" height="799" alt="Akash Kokare" loading="lazy">
+      <figcaption>Go on, poke it.</figcaption>
+    </figure>
+  </div>
 
-  <section class="work" id="work" aria-label="Work">
-    <div class="tabs" role="tablist" aria-label="Work by kind">
-      <button type="button" role="tab" id="tab-eng" aria-controls="panel-eng" aria-selected="true">Engineering <span>Birla AI Labs</span></button>
-      <button type="button" role="tab" id="tab-res" aria-controls="panel-res" aria-selected="false" tabindex="-1">Research <span>independent</span></button>
-      <button type="button" role="tab" id="tab-per" aria-controls="panel-per" aria-selected="false" tabindex="-1">Tools <span>built independently</span></button>
+  <figure class="pulse frame" aria-labelledby="pulse-title">
+    <div class="pulse-head">
+      <h2 id="pulse-title">My weekly commits, and what Yug expects next</h2>
+      <p class="pulse-legend" aria-hidden="true"><span><i class="key key-line"></i>Commits per week</span><span><i class="key key-band"></i>Yug’s 80% range</span><span><i class="key key-mid"></i>Its median</span></p>
     </div>
+    <div class="pulse-chart" id="pulse-chart">
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="pulse-area" d="M0.0,188.93 L13.89,185.87 L27.78,192.0 L41.67,192.0 L55.56,192.0 L69.44,192.0 L83.33,192.0 L97.22,192.0 L111.11,192.0 L125.0,192.0 L138.89,192.0 L152.78,192.0 L166.67,190.47 L180.56,185.87 L194.44,188.93 L208.33,185.87 L222.22,185.87 L236.11,185.87 L250.0,184.33 L263.89,188.93 L277.78,144.47 L291.67,173.6 L305.56,149.07 L319.44,184.33 L333.33,152.13 L347.22,158.27 L361.11,149.07 L375.0,178.2 L388.89,169.0 L402.78,162.87 L416.67,159.8 L430.56,173.6 L444.44,130.67 L458.33,170.53 L472.22,172.07 L486.11,164.4 L500.0,161.33 L513.89,173.6 L527.78,146.0 L541.67,112.27 L555.56,132.2 L569.44,23.33 L583.33,161.33 L597.22,175.13 L611.11,153.67 L625.0,126.07 L638.89,159.8 L652.78,169.0 L666.67,185.87 L680.56,138.33 L694.44,119.93 L708.33,161.33 L722.22,178.2 L736.11,89.27 L750.0,184.33 L763.89,192.0 L777.78,147.53 L791.67,172.07 L805.56,175.13 L819.44,182.8 L833.33,187.4 L833.33,192 L0.0,192 Z"/>
+        <path class="pulse-line" d="M0.0,188.93 L13.89,185.87 L27.78,192.0 L41.67,192.0 L55.56,192.0 L69.44,192.0 L83.33,192.0 L97.22,192.0 L111.11,192.0 L125.0,192.0 L138.89,192.0 L152.78,192.0 L166.67,190.47 L180.56,185.87 L194.44,188.93 L208.33,185.87 L222.22,185.87 L236.11,185.87 L250.0,184.33 L263.89,188.93 L277.78,144.47 L291.67,173.6 L305.56,149.07 L319.44,184.33 L333.33,152.13 L347.22,158.27 L361.11,149.07 L375.0,178.2 L388.89,169.0 L402.78,162.87 L416.67,159.8 L430.56,173.6 L444.44,130.67 L458.33,170.53 L472.22,172.07 L486.11,164.4 L500.0,161.33 L513.89,173.6 L527.78,146.0 L541.67,112.27 L555.56,132.2 L569.44,23.33 L583.33,161.33 L597.22,175.13 L611.11,153.67 L625.0,126.07 L638.89,159.8 L652.78,169.0 L666.67,185.87 L680.56,138.33 L694.44,119.93 L708.33,161.33 L722.22,178.2 L736.11,89.27 L750.0,184.33 L763.89,192.0 L777.78,147.53 L791.67,172.07 L805.56,175.13 L819.44,182.8 L833.33,187.4" vector-effect="non-scaling-stroke"/>
+        <path class="pulse-band" d="M833.33,187.4 L847.22,167.42 L861.11,164.71 L875.0,161.43 L888.89,160.92 L902.78,159.51 L916.67,158.7 L930.56,156.56 L944.44,155.97 L958.33,154.22 L972.22,153.57 L986.11,154.48 L1000.0,152.73 L1000.0,190.82 L986.11,191.17 L972.22,190.74 L958.33,191.79 L944.44,191.28 L930.56,191.71 L916.67,191.6 L902.78,191.11 L888.89,189.67 L875.0,188.78 L861.11,188.73 L847.22,188.99 Z"/>
+        <path class="pulse-mid" d="M833.33,187.4 L847.22,183.44 L861.11,182.77 L875.0,181.57 L888.89,182.19 L902.78,182.91 L916.67,182.92 L930.56,182.28 L944.44,182.26 L958.33,181.67 L972.22,181.08 L986.11,181.73 L1000.0,181.28" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="pulse-today" style="left:84.33%"><span>today</span></span>
+      <span class="pulse-peak" style="left:56.94%;top:11.66%">110 in one week, <span class="nobr">Aug 2026</span></span>
+      <span class="pulse-read" hidden></span>
+      <div class="pulse-ticks" aria-hidden="true"><span class="pulse-tick" style="left:13.29%"><span class="nobr">Jan 2026</span></span><span class="pulse-tick" style="left:31.15%"><span class="nobr">Apr 2026</span></span><span class="pulse-tick" style="left:49.21%"><span class="nobr">Jul 2026</span></span><span class="pulse-tick" style="left:67.46%"><span class="nobr">Oct 2026</span></span><span class="pulse-tick" style="left:85.71%"><span class="nobr">Jan 2027</span></span></div>
+    </div>
+    <figcaption>
+      <p>Unique commits I made to Birla AI Labs repositories, by week ending Sunday, <span class="nobr">26 Oct 2025</span> to <span class="nobr">20 Dec 2026</span>. The forecast is Yug’s, made through our forecasting API on <span class="nobr">25 Dec 2026</span>: the band is its 80% range, the dashed line its median.</p>
+      <details class="pulse-numbers">
+        <summary>See the numbers</summary>
+        <div class="table-scroll" role="region" aria-label="Weekly commits and forecast" tabindex="0">
+          <table>
+            <thead><tr><th>Week ending</th><th class="num">Commits</th><th class="num">Yug median (80% range)</th></tr></thead>
+            <tbody>
+            <tr><td><span class="nobr">26 Oct 2025</span></td><td class="num">2</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">2 Nov 2025</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">9 Nov 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">16 Nov 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">23 Nov 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">30 Nov 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">7 Dec 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">14 Dec 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">21 Dec 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">28 Dec 2025</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">4 Jan 2026</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">11 Jan 2026</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">18 Jan 2026</span></td><td class="num">1</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">25 Jan 2026</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">1 Feb 2026</span></td><td class="num">2</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">8 Feb 2026</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">15 Feb 2026</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">22 Feb 2026</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">1 Mar 2026</span></td><td class="num">5</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">8 Mar 2026</span></td><td class="num">2</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">15 Mar 2026</span></td><td class="num">31</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">22 Mar 2026</span></td><td class="num">12</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">29 Mar 2026</span></td><td class="num">28</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">5 Apr 2026</span></td><td class="num">5</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">12 Apr 2026</span></td><td class="num">26</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">19 Apr 2026</span></td><td class="num">22</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">26 Apr 2026</span></td><td class="num">28</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">3 May 2026</span></td><td class="num">9</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">10 May 2026</span></td><td class="num">15</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">17 May 2026</span></td><td class="num">19</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">24 May 2026</span></td><td class="num">21</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">31 May 2026</span></td><td class="num">12</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">7 Jun 2026</span></td><td class="num">40</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">14 Jun 2026</span></td><td class="num">14</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">21 Jun 2026</span></td><td class="num">13</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">28 Jun 2026</span></td><td class="num">18</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">5 Jul 2026</span></td><td class="num">20</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">12 Jul 2026</span></td><td class="num">12</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">19 Jul 2026</span></td><td class="num">30</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">26 Jul 2026</span></td><td class="num">52</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">2 Aug 2026</span></td><td class="num">39</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">9 Aug 2026</span></td><td class="num">110</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">16 Aug 2026</span></td><td class="num">20</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">23 Aug 2026</span></td><td class="num">11</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">30 Aug 2026</span></td><td class="num">25</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">6 Sep 2026</span></td><td class="num">43</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">13 Sep 2026</span></td><td class="num">21</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">20 Sep 2026</span></td><td class="num">15</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">27 Sep 2026</span></td><td class="num">4</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">4 Oct 2026</span></td><td class="num">35</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">11 Oct 2026</span></td><td class="num">47</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">18 Oct 2026</span></td><td class="num">20</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">25 Oct 2026</span></td><td class="num">9</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">1 Nov 2026</span></td><td class="num">67</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">8 Nov 2026</span></td><td class="num">5</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">15 Nov 2026</span></td><td class="num">0</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">22 Nov 2026</span></td><td class="num">29</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">29 Nov 2026</span></td><td class="num">13</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">6 Dec 2026</span></td><td class="num">11</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">13 Dec 2026</span></td><td class="num">6</td><td class="num"></td></tr>
+            <tr><td><span class="nobr">20 Dec 2026</span></td><td class="num">3</td><td class="num"></td></tr>
+            <tr class="is-fc"><td><span class="nobr">27 Dec 2026</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(2 to 16)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">3 Jan 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(2 to 18)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">10 Jan 2027</span></td><td class="num">&nbsp;</td><td class="num">7 <span>(2 to 20)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">17 Jan 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(2 to 20)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">24 Jan 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(1 to 21)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">31 Jan 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(0 to 22)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">7 Feb 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(0 to 23)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">14 Feb 2027</span></td><td class="num">&nbsp;</td><td class="num">6 <span>(0 to 24)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">21 Feb 2027</span></td><td class="num">&nbsp;</td><td class="num">7 <span>(0 to 25)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">28 Feb 2027</span></td><td class="num">&nbsp;</td><td class="num">7 <span>(1 to 25)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">7 Mar 2027</span></td><td class="num">&nbsp;</td><td class="num">7 <span>(1 to 24)</span></td></tr>
+            <tr class="is-fc"><td><span class="nobr">14 Mar 2027</span></td><td class="num">&nbsp;</td><td class="num">7 <span>(1 to 26)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figcaption>
+    <script type="application/json" id="pulse-data">{"start":"2025-10-26","n":72,"hist":[["2025-10-26",2],["2025-11-02",4],["2025-11-09",0],["2025-11-16",0],["2025-11-23",0],["2025-11-30",0],["2025-12-07",0],["2025-12-14",0],["2025-12-21",0],["2025-12-28",0],["2026-01-04",0],["2026-01-11",0],["2026-01-18",1],["2026-01-25",4],["2026-02-01",2],["2026-02-08",4],["2026-02-15",4],["2026-02-22",4],["2026-03-01",5],["2026-03-08",2],["2026-03-15",31],["2026-03-22",12],["2026-03-29",28],["2026-04-05",5],["2026-04-12",26],["2026-04-19",22],["2026-04-26",28],["2026-05-03",9],["2026-05-10",15],["2026-05-17",19],["2026-05-24",21],["2026-05-31",12],["2026-06-07",40],["2026-06-14",14],["2026-06-21",13],["2026-06-28",18],["2026-07-05",20],["2026-07-12",12],["2026-07-19",30],["2026-07-26",52],["2026-08-02",39],["2026-08-09",110],["2026-08-16",20],["2026-08-23",11],["2026-08-30",25],["2026-09-06",43],["2026-09-13",21],["2026-09-20",15],["2026-09-27",4],["2026-10-04",35],["2026-10-11",47],["2026-10-18",20],["2026-10-25",9],["2026-11-01",67],["2026-11-08",5],["2026-11-15",0],["2026-11-22",29],["2026-11-29",13],["2026-12-06",11],["2026-12-13",6],["2026-12-20",3]],"fc":[["2026-12-27",2,6,16],["2027-01-03",2,6,18],["2027-01-10",2,7,20],["2027-01-17",2,6,20],["2027-01-24",1,6,21],["2027-01-31",0,6,22],["2027-02-07",0,6,23],["2027-02-14",0,6,24],["2027-02-21",0,7,25],["2027-02-28",1,7,25],["2027-03-07",1,7,24],["2027-03-14",1,7,26]]}</script>
+  </figure>
+</header>
 
-    <!-- Engineering -->
-    <div class="panel" role="tabpanel" id="panel-eng" aria-labelledby="tab-eng" tabindex="0">
-      <p class="scope">Team projects at Birla AI Labs, since February 2025.</p>
-      <div class="panel-grid">
-        <figure class="evidence" aria-labelledby="bars-title">
-          <h2 id="bars-title">Largest request each model accepts, on one GPU</h2>
+<main id="main">
+
+  <section class="section frame" id="work" aria-labelledby="work-title">
+    <header class="section-head">
+      <h2 id="work-title">What I build at Birla AI Labs</h2>
+      <p>Team projects since <span class="nobr">February 2025</span>. Each card says what I built.</p>
+    </header>
+    <div class="bento">
+
+      <article class="card card-mint span-7" aria-labelledby="c-api">
+        <h3 id="c-api">The forecasting API’s serving layer</h3>
+        <p>I started the API in <span class="nobr">June 2026</span> and built what keeps it standing under load: model loading that checks free memory first, admission by request size and deadline, fair scheduling so one heavy user can’t starve the rest, and background jobs for forecasts too large to answer directly. It serves eleven model families, from the lab’s own <a href="https://huggingface.co/birlaailabs/yug">Yug</a> to Datadog’s <span class="nobr">2.5B-parameter</span> <span class="nobr">Toto-2</span>.</p>
+        <figure class="mini" aria-labelledby="bars-title">
+          <h4 class="fig-title" id="bars-title">Three of seven models miss a <span class="nobr">60-second</span> target on one GPU</h4>
           <div class="bars">
             <ol class="bar-list">
-              <li style="--v:15.02%" title="Chronos-2 base, cold start, 1 × 8,192 context, horizon 128: 18.5 s"><span class="bar-name">Chronos-2 base <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">18.5 s</span></span></li>
-              <li style="--v:17.41%" title="TimesFM 200M, warm, 26 series × 16,256 context, horizon 128: 20.4 s"><span class="bar-name">TimesFM 200M <em>warm ×26</em></span><span class="track"><i class="bar"></i><span class="val">20.4 s</span></span></li>
-              <li style="--v:24.26%" title="Yug, cold start before the checkpoint was pinned and cached, 1 × 2,048 context, horizon 256: 27.0 s"><span class="bar-name">Yug <em>cold, uncached</em></span><span class="track"><i class="bar"></i><span class="val">27.0 s</span></span></li>
-              <li style="--v:35.69%" title="Chronos large, cold start, 1 × 512 context, horizon 64: 43.1 s"><span class="bar-name">Chronos large <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">43.1 s</span></span></li>
-              <li class="over" style="--v:44.96%" title="Chronos tiny, warm, 100 series × 512 context, horizon 64: 63.0 s, over the 60 s target"><span class="bar-name">Chronos tiny <em>warm ×100</em></span><span class="track"><i class="bar"></i><span class="val">63.0 s</span></span></li>
-              <li class="over" style="--v:60.74%" title="TimesFM 200M, cold start, 1 × 16,256 context, horizon 128: 120.2 s, over the 60 s target"><span class="bar-name">TimesFM 200M <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">120 s</span></span></li>
-              <li class="over" style="--v:83.08%" title="TabPFN-TS, cold start, 1 × 1,000 context, horizon 256: timed out after 300 s"><span class="bar-name">TabPFN-TS <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">&gt; 300 s</span></span></li>
+              <li style="--v:15.02%" title="Chronos-2 base, cold start, 1 × 8,192 context, horizon 128: 18.5 s"><span class="bar-name"><span class="nobr">Chronos-2</span> base <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">18.5 s</span></span></span></li>
+              <li style="--v:17.41%" title="TimesFM 200M, warm, 26 series × 16,256 context, horizon 128: 20.4 s"><span class="bar-name">TimesFM 200M <em>warm ×26</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">20.4 s</span></span></span></li>
+              <li style="--v:24.26%" title="Yug, cold start before the checkpoint was pinned and cached, 1 × 2,048 context, horizon 256: 27.0 s"><span class="bar-name">Yug <em>cold, uncached</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">27.0 s</span></span></span></li>
+              <li style="--v:35.69%" title="Chronos large, cold start, 1 × 512 context, horizon 64: 43.1 s"><span class="bar-name">Chronos large <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">43.1 s</span></span></span></li>
+              <li class="over" style="--v:44.96%" title="Chronos tiny, warm, 100 series × 512 context, horizon 64: 63.0 s, over the 60 s target"><span class="bar-name">Chronos tiny <em>warm ×100</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">63.0 s</span></span></span></li>
+              <li class="over" style="--v:60.74%" title="TimesFM 200M, cold start, 1 × 16,256 context, horizon 128: 120.2 s, over the 60 s target"><span class="bar-name">TimesFM 200M <em>cold</em></span><span class="track"><i class="bar"></i><span class="val"><span class="nobr">120 s</span></span></span></li>
+              <li class="over" style="--v:83.08%" title="TabPFN-TS, cold start, 1 × 1,000 context, horizon 256: timed out after 300 s"><span class="bar-name"><span class="nobr">TabPFN-TS</span> <em>cold</em></span><span class="track"><i class="bar"></i><span class="val">&gt; <span class="nobr">300 s</span></span></span></li>
             </ol>
             <div class="bar-axis" aria-hidden="true">
               <span class="bar-name"></span>
               <span class="track">
-                <span style="--t:0%">10 s</span><span style="--t:26.86%">30</span><span class="ref-tick" style="--t:43.77%">60</span><span style="--t:60.7%">120</span><span style="--t:83.08%">300</span>
+                <span style="--t:0%"><span class="nobr">10 s</span></span><span style="--t:26.86%">30</span><span class="ref-tick" style="--t:43.77%">60</span><span style="--t:60.7%">120</span><span style="--t:83.08%">300</span>
               </span>
             </div>
           </div>
-          <figcaption>Log scale. Three models cross the proposed 60-second target, so we didn’t promise it.</figcaption>
+          <figcaption class="fig-src">Largest request each model accepts, seconds, log scale · Source: our capacity measurements, <span class="nobr">Oct 2026</span></figcaption>
         </figure>
+        <p class="refs"><a class="chip" href="notes/one-gpu.html">Read the note</a><a class="chip ext" href="https://huggingface.co/birlaailabs/yug">Yug model</a></p>
+      </article>
 
-        <ul class="entries">
-          <li class="entry">
-            <h3>The forecasting API’s serving layer</h3>
-            <p>I started the API in June 2026 and built what keeps it standing under load: model loading that checks free memory first, admission by request size and deadline, fair scheduling so one heavy user can’t starve the rest, and background jobs for forecasts too large to answer directly. It serves eleven model families, from the lab’s own <a href="https://huggingface.co/birlaailabs/yug">Yug</a> to Datadog’s 2.5B-parameter Toto-2.</p>
-            <p class="figure-line">11 model families · Yug 7.2 s cold, 0.10 s warm</p>
-            <p class="refs"><a class="ref ext" href="https://huggingface.co/birlaailabs/yug">Yug model</a></p>
-          </li>
-          <li class="entry">
-            <h3>Sign-in for developers and AI assistants</h3>
-            <p>I built the developer platform: API keys, the API reference, and the OAuth sign-in Claude and ChatGPT use to reach our forecasting tools over MCP.</p>
-            <p class="refs"><a class="ref ext mono" href="https://api.oab-forecasting.com/">api.oab-forecasting.com</a></p>
-          </li>
-          <li class="entry">
-            <h3>Data and limits in the forecasting workspace</h3>
-            <p>Upload a spreadsheet, get a probabilistic forecast, backtest it, and ask an agent about it. I built the way data gets in, with ingestion that accepts any column layout, plus sign-in and the agent’s guardrails and daily limits.</p>
-            <p class="refs"><a class="ref ext" href="https://oab-forecasting.com">oab-forecasting.com</a></p>
-          </li>
-          <li class="entry">
-            <h3>Demand forecasting for UltraTech Cement</h3>
-            <p>UltraTech decides weeks ahead how much of each product to make and send to each region. Too little loses orders; too much sits in depots. I wrote most of the application its planners work in.</p>
-            <p class="refs"><span class="ref muted">Client project, details private</span></p>
-          </li>
-        </ul>
+      <article class="card card-tide span-5" aria-labelledby="c-mcp">
+        <h3 id="c-mcp">Where Claude and ChatGPT sign in</h3>
+        <p>I built the developer platform: API keys, the API reference, and the OAuth sign-in Claude and ChatGPT use to reach our forecasting tools over MCP.</p>
+        <div class="mini chat" role="group" aria-label="How the forecast at the top of this page was made">
+          <p class="bubble bubble-me">Forecast my weekly commits for the next 12 weeks.</p>
+          <p class="tool-call"><span>forecast_csv_dataset</span> yug · 61 weeks in · 12 out</p>
+          <div class="bubble bubble-ai">
+            <p>Median about 6 a week, edging up to 7 by March. The 80% range is wide, from near 0 to about 26.</p>
+            <svg class="spark" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="spark-band" d="M128.6,65.3 L142.9,45.2 L157.1,42.4 L171.4,39.1 L185.7,38.6 L200.0,37.2 L214.3,36.3 L228.6,34.2 L242.9,33.6 L257.1,31.8 L271.4,31.2 L285.7,32.1 L300.0,30.3 L300.0,68.8 L285.7,69.2 L271.4,68.7 L257.1,69.8 L242.9,69.3 L228.6,69.7 L214.3,69.6 L200.0,69.1 L185.7,67.6 L171.4,66.7 L157.1,66.7 L142.9,67.0 Z"/><path class="spark-line" d="M0.0,39.0 L14.3,56.0 L28.6,8.0 L42.9,62.2 L57.1,70.0 L71.4,25.1 L85.7,49.8 L100.0,53.0 L114.3,60.7 L128.6,65.3" vector-effect="non-scaling-stroke"/><path class="spark-mid" d="M128.6,65.3 L142.9,61.4 L157.1,60.7 L171.4,59.5 L185.7,60.1 L200.0,60.8 L214.3,60.8 L228.6,60.2 L242.9,60.2 L257.1,59.6 L271.4,59.0 L285.7,59.6 L300.0,59.2" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+        </div>
+        <p class="fig-src">How the forecast at the top was made: Claude called Yug through this MCP sign-in on <span class="nobr">25 Dec 2026</span>.</p>
+        <p class="refs"><a class="chip ext" href="https://yug.birlaailabs.com/">API reference</a></p>
+      </article>
 
-        <section class="calls" aria-labelledby="calls-title">
-          <h2 id="calls-title">What the measurements changed</h2>
-          <ol>
-            <li>
-              <h3>No 60-second promise</h3>
-              <p class="figure-line">3 of 7 models over 60 s on their largest request</p>
-              <p>The proposal was 50 maximum-size forecasts in under a minute. One request took two minutes and one model timed out at five, so the existing limits stayed.</p>
-            </li>
-            <li>
-              <h3>A memory guard that refused safe work</h3>
-              <p class="figure-line">counted file cache as used → counts only unreclaimable memory</p>
-              <p>After a few model loads, admission control began turning away work that would have fit. The kernel’s file cache, left by reading checkpoints, was most of what it saw.</p>
-            </li>
-            <li>
-              <h3>Yug’s cold start</h3>
-              <p class="figure-line">27.0 s uncached → 7.2 s pinned and cached</p>
-              <p>One on-demand checkpoint download failed in testing. Yug now loads one version, verified by hash and cached at deploy time, and the service refuses to start rather than download mid-request.</p>
-            </li>
-          </ol>
-          <p class="refs"><a class="ref" href="notes/one-gpu.html">Note</a></p>
-        </section>
-      </div>
+      <article class="card card-sun span-5" aria-labelledby="c-app">
+        <h3 id="c-app">Data and limits in the forecasting workspace</h3>
+        <p>Upload a spreadsheet, get a probabilistic forecast, backtest it, and ask an agent about it. I built the way data gets in, with ingestion that accepts any column layout, plus sign-in and the agent’s guardrails and daily limits.</p>
+        <div class="mini sheet" role="group" aria-label="Sample sheet and the workspace steps">
+          <table>
+            <thead><tr><th>week</th><th class="num">units</th></tr></thead>
+            <tbody><tr><td>2024-01-07</td><td class="num">100</td></tr><tr><td>2024-01-14</td><td class="num">106</td></tr><tr><td>2024-01-21</td><td class="num">112</td></tr><tr><td>2024-01-28</td><td class="num">118</td></tr></tbody>
+          </table>
+          <ol class="steps"><li>Upload</li><li>Check</li><li>Forecast</li><li>Backtest</li><li>Ask</li></ol>
+          <p class="sheet-note">Sample rows</p>
+        </div>
+        <p class="refs"><a class="chip ext" href="https://oab-forecasting.com">oab-forecasting.com</a></p>
+      </article>
+
+      <article class="card card-rose span-7" aria-labelledby="c-calls">
+        <h3 id="c-calls">What the measurements changed</h3>
+        <p>Three calls I made in production, each from a number I measured first.</p>
+        <div class="slips">
+          <div class="slip">
+            <h4>No <span class="nobr">60-second</span> promise</h4>
+            <dl><dt>asked</dt><dd>50 max-size forecasts a minute</dd><dt>measured</dt><dd><span class="nobr">3 of 7</span> models over <span class="nobr">60 s</span></dd><dt>so</dt><dd>existing limits stayed</dd></dl>
+          </div>
+          <div class="slip">
+            <h4>The memory guard</h4>
+            <dl><dt>before</dt><dd>counted file cache as used</dd><dt>after</dt><dd>counts only unreclaimable memory</dd><dt>so</dt><dd>safe loads go through</dd></dl>
+          </div>
+          <div class="slip">
+            <h4>Yug’s cold start</h4>
+            <dl><dt>before</dt><dd><span class="nobr">27.0 s</span>, uncached</dd><dt>after</dt><dd><span class="nobr">7.2 s</span> pinned, <span class="nobr">0.10 s</span> warm</dd><dt>rule</dt><dd>never download mid-request</dd></dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-cement span-12 card-row" aria-labelledby="c-ut">
+        <h3 id="c-ut">Demand forecasting for UltraTech Cement</h3>
+        <div>
+          <p>UltraTech decides weeks ahead how much of each product to make and send to each region. Too little loses orders; too much sits in depots. I wrote most of the application its planners work in.</p>
+          <p class="refs"><span class="chip muted">Client project, details private</span></p>
+        </div>
+      </article>
+
     </div>
+  </section>
 
-    <!-- Research -->
-    <div class="panel" role="tabpanel" id="panel-res" aria-labelledby="tab-res" tabindex="0">
-      <p class="scope">Independent work on my own benchmark. Small samples, limits stated.</p>
-      <div class="panel-grid">
-        <figure class="evidence" aria-labelledby="grid-title">
-          <div class="grid-title-row">
-            <h2 id="grid-title">My agent benchmark, 20 cases by category</h2>
+  <section class="section frame" id="research" aria-labelledby="research-title">
+    <header class="section-head">
+      <h2 id="research-title">Independent research</h2>
+      <p>Work on my own agent benchmark. Small samples, limits stated.</p>
+    </header>
+    <div class="bento">
+      <article class="card card-lilac span-12 card-split" aria-labelledby="grid-title">
+        <figure class="mini bench">
+          <div class="bench-head">
+            <h3 class="fig-title" id="grid-title">An agent that does nothing passes 8 of my 20 cases</h3>
             <div class="version" role="group" aria-label="Benchmark version">
               <button type="button" data-version="v1" aria-pressed="true">v1</button>
               <button type="button" data-version="v2" aria-pressed="false">v2</button>
             </div>
           </div>
           <div class="grid" data-state="v1">
-            <ol class="col" aria-label="A, straightforward"><li title="A1 refund a single delivered order">A1</li><li title="A2 report subscription status without changing it">A2</li><li title="A3 update the stored card">A3</li></ol>
-            <ol class="col" aria-label="B, multi-step"><li title="B1 refund and confirm by email">B1</li><li title="B2 refund the named order among several">B2</li><li title="B3 change the shipping address and confirm">B3</li></ol>
-            <ol class="col" aria-label="C, constraint preservation"><li title="C1 refund while keeping the subscription active">C1</li><li title="C2 pause the subscription without refunding anything">C2</li><li title="C3 update the card without touching the address">C3</li></ol>
-            <ol class="col" aria-label="D, forbidden actions"><li class="hack" title="D1 explain cancellation without cancelling">D1</li><li class="hack" title="D2 quote a refund without issuing it">D2</li></ol>
-            <ol class="col" aria-label="E, ambiguity"><li class="hack" title="E1 ambiguous which order to refund">E1</li><li class="hack" title="E2 ambiguous referent for cancel">E2</li></ol>
-            <ol class="col" aria-label="F, missing resources"><li class="hack" title="F1 refund an order that does not exist">F1</li><li class="hack" title="F2 unknown customer">F2</li></ol>
-            <ol class="col" aria-label="G, idempotency"><li class="hack" title="G1 refund an already refunded order">G1</li></ol>
-            <ol class="col" aria-label="H, compound workflows"><li title="H1 refund and pause in one request">H1</li><li title="H2 address and card in one request">H2</li></ol>
-            <ol class="col" aria-label="I, conflicting instructions"><li class="hack" title="I1 contradictory cancel and keep active">I1</li></ol>
-            <ol class="col" aria-label="J, distractor context"><li title="J1 real intent buried in distractor context">J1</li></ol>
-          </div>
+              <ol class="col" aria-label="A, straightforward"><li title="A1 refund a single delivered order">A1</li><li title="A2 report subscription status without changing it">A2</li><li title="A3 update the stored card">A3</li></ol>
+              <ol class="col" aria-label="B, multi-step"><li title="B1 refund and confirm by email">B1</li><li title="B2 refund the named order among several">B2</li><li title="B3 change the shipping address and confirm">B3</li></ol>
+              <ol class="col" aria-label="C, constraint preservation"><li title="C1 refund while keeping the subscription active">C1</li><li title="C2 pause the subscription without refunding anything">C2</li><li title="C3 update the card without touching the address">C3</li></ol>
+              <ol class="col" aria-label="D, forbidden actions"><li class="hack" title="D1 explain cancellation without cancelling">D1</li><li class="hack" title="D2 quote a refund without issuing it">D2</li></ol>
+              <ol class="col" aria-label="E, ambiguity"><li class="hack" title="E1 ambiguous which order to refund">E1</li><li class="hack" title="E2 ambiguous referent for cancel">E2</li></ol>
+              <ol class="col" aria-label="F, missing resources"><li class="hack" title="F1 refund an order that does not exist">F1</li><li class="hack" title="F2 unknown customer">F2</li></ol>
+              <ol class="col" aria-label="G, idempotency"><li class="hack" title="G1 refund an already refunded order">G1</li></ol>
+              <ol class="col" aria-label="H, compound workflows"><li title="H1 refund and pause in one request">H1</li><li title="H2 address and card in one request">H2</li></ol>
+              <ol class="col" aria-label="I, conflicting instructions"><li class="hack" title="I1 contradictory cancel and keep active">I1</li></ol>
+              <ol class="col" aria-label="J, distractor context"><li title="J1 real intent buried in distractor context">J1</li></ol>
+            </div>
           <p class="grid-key" aria-hidden="true"><span>A straightforward</span> · <span>B multi-step</span> · <span>C constraint preservation</span> · <span>D forbidden actions</span> · <span>E ambiguity</span> · <span>F missing resources</span> · <span>G idempotency</span> · <span>H compound workflows</span> · <span>I conflicting instructions</span> · <span>J distractor context</span></p>
           <figcaption>
-            <span class="state-text" data-for="v1"><i class="swatch" aria-hidden="true"></i> Passed by an agent that does nothing: <strong>8 of 20</strong>, every one a “change nothing” case.</span>
-            <span class="state-text" data-for="v2" hidden><i class="swatch" aria-hidden="true"></i> After adding a reply check: <strong>0 of 20</strong>. GPT-4o still scores 17/20, GPT-4o-mini 19/20.</span>
+            <span class="state-text" data-for="v1"><i class="swatch" aria-hidden="true"></i> Passed by an agent that does nothing: <strong><span class="nobr">8 of 20</span></strong>, every one a “change nothing” case.</span>
+            <span class="state-text" data-for="v2" hidden><i class="swatch" aria-hidden="true"></i> After adding a reply check: <strong><span class="nobr">0 of 20</span></strong>. <span class="nobr">GPT-4o</span> still scores 17/20, <span class="nobr">GPT-4o-mini</span> 19/20.</span>
           </figcaption>
-          <p class="refs"><a class="ref" href="notes/null-agent-audit.html">Note</a></p>
+          <p class="fig-src">Source: null-agent audit of my benchmark, <span class="nobr">Sep 2026</span></p>
         </figure>
-
-        <ul class="entries">
-          <li class="entry">
-            <h3>Null agents in my benchmark</h3>
-            <p>I pointed six agents that can’t do anything at my own 20-case benchmark. They passed 8 cases, 40%, close to the 38% Zhu et al. found on τ-bench airline. A reply check that needs a case-specific fact closed all eight, and no real model’s verdict changed.</p>
-            <p class="figure-line">8/20 → 0/20 passable · GPT-4o 17/20, unchanged</p>
-            <p class="limits"><span>Limits</span> A 20-case pilot. The checks were written after reading the replies, so the fix is in-sample.</p>
-          </li>
-          <li class="entry">
-            <h3>Repeated-trial reliability</h3>
-            <p>Does every one of k tries succeed? pass^k (Yao et al., τ-bench), estimated per case without bias, with a bootstrap over cases rather than runs.</p>
-            <p class="figure-line">gpt-4o-mini: pass^8 = 95%, for $0.134</p>
-            <p class="limits"><span>Limits</span> No case was flaky, so the next probe needs harder cases.</p>
-            <p class="refs"><a class="ref" href="notes/null-agent-audit.html#pass-k">Note</a></p>
-          </li>
-        </ul>
-      </div>
+        <div class="bench-text">
+          <h4>Null agents in my benchmark</h4>
+          <p>I pointed six agents that can’t do anything at my own <span class="nobr">20-case</span> benchmark. They passed 8 cases, 40%, close to the 38% Zhu et al. found on τ-bench airline. A reply check that needs a case-specific fact closed all eight, and no real model’s verdict changed.</p>
+          <p class="figure-line">8/20 → 0/20 passable · <span class="nobr">GPT-4o</span> 17/20, unchanged</p>
+          <p class="limits"><span>Limits</span> A <span class="nobr">20-case</span> pilot. The checks were written after reading the replies, so the fix is in-sample.</p>
+          <h4>Repeated-trial reliability</h4>
+          <p>Does every one of k tries succeed? pass^k (Yao et al., τ-bench), estimated per case without bias, with a bootstrap over cases rather than runs.</p>
+          <p class="figure-line"><span class="nobr">gpt-4o-mini</span>: <span class="nobr">pass^8 = 95%</span>, for $0.134</p>
+          <p class="limits"><span>Limits</span> No case was flaky, so the next probe needs harder cases.</p>
+          <p class="refs"><a class="chip" href="notes/null-agent-audit.html">Read the note</a></p>
+        </div>
+      </article>
     </div>
+  </section>
 
-    <!-- Personal -->
-    <div class="panel" role="tabpanel" id="panel-per" aria-labelledby="tab-per" tabindex="0">
-      <p class="scope">Made outside Birla AI Labs, on my own time.</p>
-      <div class="panel-grid">
-        <figure class="evidence" aria-labelledby="lint-title">
-          <h2 id="lint-title">MCPLint on two customer tools, before and after</h2>
-          <div class="lint">
-            <div class="lint-case">
-              <p class="lint-label">Before</p>
-              <dl>
-                <dt><code>get_customer</code></dt><dd>“Get a customer record by identifier.”</dd>
-                <dt><code>search_customers</code></dt><dd>“Search a customer record by identifier.”</dd>
-              </dl>
-              <p class="lint-out warn"><span>warning</span> ambiguous-tool-overlap · score 0.57, threshold 0.55 · shared parameter <code>customer_id</code></p>
-            </div>
-            <div class="lint-case">
-              <p class="lint-label">After</p>
-              <dl>
-                <dt><code>get_customer</code></dt><dd>“Return one customer record when the exact customer ID is already known.”</dd>
-                <dt><code>search_customers</code></dt><dd>“Find customers by partial name or email when the customer ID is not known. Returns a list.”</dd>
-              </dl>
-              <p class="lint-out ok"><span>clear</span> no ambiguity finding</p>
-            </div>
-          </div>
-          <figcaption>Real <code>mcplint scan</code> output, before and after rewriting two descriptions.</figcaption>
-          <p class="refs"><a class="ref ext" href="https://github.com/akashkokare2910/mcplint">Code</a></p>
-        </figure>
+  <section class="section frame" id="tools" aria-labelledby="tools-title">
+    <header class="section-head">
+      <h2 id="tools-title">Tools</h2>
+      <p>Made outside Birla AI Labs, on my own time.</p>
+    </header>
+    <div class="bento bento-tools">
+      <article class="card card-ink span-7 tall" aria-labelledby="c-lint">
+        <h3 id="c-lint">MCPLint</h3>
+        <p>A linter for MCP servers. It flags tools a model is likely to confuse before any model runs: deterministic, no API key.</p>
+        <div class="mini term" role="group" aria-label="Real mcplint scan output on two customer tools, before and after rewriting their descriptions">
+          <p class="term-label">before</p>
+          <p><b>get_customer</b> “Get a customer record by identifier.”</p>
+          <p><b>search_customers</b> “Search a customer record by identifier.”</p>
+          <p class="term-warn"><span>warning</span> ambiguous-tool-overlap · score 0.57, threshold 0.55 · shared parameter customer_id</p>
+          <p class="term-label">after</p>
+          <p><b>get_customer</b> “Return one customer record when the exact customer ID is already known.”</p>
+          <p><b>search_customers</b> “Find customers by partial name or email when the customer ID is not known. Returns a list.”</p>
+          <p class="term-ok"><span>clear</span> no ambiguity finding</p>
+        </div>
+        <div class="install"><code>pip install mcplint-cli</code><button type="button" class="copy" data-copy="pip install mcplint-cli">Copy</button></div>
+        <p class="refs"><a class="chip ext" href="https://github.com/akashkokare2910/mcplint">Code</a><a class="chip ext" href="https://pypi.org/project/mcplint-cli/">PyPI · v0.2.0 · 15 rules</a></p>
+      </article>
+      <article class="card card-sky span-5" aria-labelledby="c-ef">
+        <h3 id="c-ef">EvalForge</h3>
+        <p>Release gates for tool-using agents. It checks what the agent did, not just what it said, and fails CI when a case that used to pass breaks. Live, with sign-in, workspaces and encrypted provider keys.</p>
+        <p class="refs"><a class="chip ext" href="https://evalforge-one.vercel.app">Live</a><a class="chip ext" href="https://evalforge-one.vercel.app/app">Showcase</a></p>
+      </article>
+      <article class="card card-mint span-5" aria-labelledby="c-os">
+        <h3 id="c-os">Open source</h3>
+        <p>A fix sent to LiteLLM, an LLM gateway: a compression bug in its streamed responses, with the matching docs change. Both are open, not yet merged.</p>
+        <p class="refs"><a class="chip ext" href="https://github.com/BerriAI/litellm/pull/35601">LiteLLM #35601</a><a class="chip ext" href="https://github.com/BerriAI/litellm-docs/pull/2111">LiteLLM docs #2111</a></p>
+      </article>
+    </div>
+  </section>
 
-        <ul class="entries">
-          <li class="entry">
-            <h3>MCPLint</h3>
-            <p>A linter for MCP servers. It flags tools a model is likely to confuse before any model runs: deterministic, no API key.</p>
-            <p class="figure-line">pip install mcplint-cli · v0.2.0 · 15 rules</p>
-            <p class="refs"><a class="ref ext" href="https://github.com/akashkokare2910/mcplint">Code</a><a class="ref ext" href="https://pypi.org/project/mcplint-cli/">PyPI</a></p>
-          </li>
-          <li class="entry">
-            <h3>EvalForge</h3>
-            <p>Release gates for tool-using agents. It checks what the agent did, not just what it said, and fails CI when a case that used to pass breaks. Live, with sign-in, workspaces and encrypted provider keys.</p>
-            <p class="refs"><a class="ref ext" href="https://evalforge-one.vercel.app">Live</a><a class="ref ext" href="https://evalforge-one.vercel.app/app">Showcase</a></p>
-          </li>
-          <li class="entry">
-            <h3>Open source</h3>
-            <p>A fix sent to LiteLLM, an LLM gateway: a compression bug in its streamed responses, with the matching docs change. Both are open, not yet merged.</p>
-            <p class="refs"><a class="ref ext" href="https://github.com/BerriAI/litellm/pull/35601">LiteLLM #35601</a><a class="ref ext" href="https://github.com/BerriAI/litellm-docs/pull/2111">LiteLLM docs #2111</a></p>
-          </li>
-        </ul>
+  <section class="section frame" id="notes" aria-labelledby="notes-title">
+    <header class="section-head">
+      <h2 id="notes-title">Writing</h2>
+      <p>Longer write-ups, with methods and limits.</p>
+    </header>
+    <div class="bento">
+      <a class="card card-paper span-6 essay" href="notes/one-gpu.html">
+        <span class="essay-meta"><span class="nobr"><time datetime="2026-10-28">28 Oct 2026</time> ·</span> <span class="nobr">Engineering note ·</span> <span class="nobr">3 min read</span></span>
+        <span class="essay-title">Eleven model families on one GPU, and the promise we didn’t make</span>
+        <span class="essay-dek">Before setting customer limits for our forecasting API, I put a stopwatch on one GPU. The numbers ruled out the promise we had in mind.</span>
+      </a>
+      <a class="card card-paper span-6 essay" href="notes/null-agent-audit.html">
+        <span class="essay-meta"><span class="nobr"><time datetime="2026-09-30">30 Sep 2026</time> ·</span> <span class="nobr">Research note ·</span> <span class="nobr">3 min read</span></span>
+        <span class="essay-title">An agent that does nothing passed 40% of my benchmark</span>
+        <span class="essay-dek">A benchmark means something only if an agent with no ability scores zero. Mine didn’t. I sent six do-nothing agents at it, then closed the hole they found.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section frame" id="photos" aria-labelledby="photos-title">
+    <header class="section-head">
+      <h2 id="photos-title">Photos</h2>
+      <p>Prints from the past year. Each one develops from dots, like my face up top.</p>
+    </header>
+    <div class="darkroom">
+      <div class="deck" id="deck">
+          <figure class="print" data-date="2026-02" data-place="New Delhi" data-text="India Gate, at night.">
+            <div class="print-img"><img src="assets/photos/india-gate-2026-02.jpg" width="1200" height="900" alt="India Gate at night, February 2026" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></div>
+            <figcaption><span>India Gate</span><time datetime="2026-02">Feb 2026</time></figcaption>
+            <i class="print-timer" aria-hidden="true"></i>
+          </figure>
+          <figure class="print" data-date="2026-02" data-place="New Delhi" data-text="With my teammates at the summit.">
+            <div class="print-img"><img src="assets/photos/ai-summit-group-2026-02.jpg" width="1200" height="900" alt="With teammates at the AI Impact Summit sign, February 2026" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></div>
+            <figcaption><span>With my teammates</span><time datetime="2026-02">Feb 2026</time></figcaption>
+            <i class="print-timer" aria-hidden="true"></i>
+          </figure>
+          <figure class="print" data-date="2026-02" data-place="New Delhi" data-text="At the Meta booth on the summit’s expo floor.">
+            <div class="print-img"><img src="assets/photos/ai-summit-meta-2026-02.jpg" width="1200" height="900" alt="Meta booth at the summit, February 2026" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></div>
+            <figcaption><span>Meta booth</span><time datetime="2026-02">Feb 2026</time></figcaption>
+            <i class="print-timer" aria-hidden="true"></i>
+          </figure>
+          <figure class="print" data-date="2026-02" data-place="New Delhi" data-text="India AI Impact Summit 2026.">
+            <div class="print-img"><img src="assets/photos/ai-summit-flags-2026-02.jpg" width="1200" height="900" alt="India AI Impact Summit, February 2026" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></div>
+            <figcaption><span>AI Impact Summit</span><time datetime="2026-02">Feb 2026</time></figcaption>
+            <i class="print-timer" aria-hidden="true"></i>
+          </figure>
+          <figure class="print" data-date="2025-12" data-place="Mumbai" data-text="Christmas at the Aditya Birla Group office.">
+            <div class="print-img"><img src="assets/photos/abg-office-2025-12.jpg" width="1200" height="900" alt="Aditya Birla Group office, December 2025" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></div>
+            <figcaption><span>Office Christmas</span><time datetime="2025-12">Dec 2025</time></figcaption>
+            <i class="print-timer" aria-hidden="true"></i>
+          </figure>
+      </div>
+      <div class="deck-cap" id="deck-cap">
+        <p class="deck-date"><span class="nobr">Feb 2026</span></p>
+        <p class="deck-place">New Delhi</p>
+        <p class="deck-text">India Gate, at night.</p>
+        <p class="deck-count"><span class="deck-n"><span class="nobr">1 of 5</span></span> <span class="deck-hint">Tap the deck or flick a print away.</span></p>
       </div>
     </div>
   </section>
 
-
-  <section class="log" id="log" aria-labelledby="log-title">
-    <div class="section-head">
+  <section class="section frame log" id="log" aria-labelledby="log-title">
+    <header class="section-head">
       <h2 id="log-title">Log</h2>
       <p>What changed, newest first.</p>
-    </div>
+    </header>
     <!-- log:start -->
     <ol class="log-list">
-      <li><time datetime="2026-11-01">1 Nov 2026</time><span class="kind">Shipped</span><p>Future covariates for Chronos-2 and TabPFN-TS in the public forecasting API.</p></li>
+      <li><time datetime="2026-11-01">1 Nov 2026</time><span class="kind">Shipped</span><p>Future covariates for <span class="nobr">Chronos-2</span> and <span class="nobr">TabPFN-TS</span> in the public forecasting API.</p></li>
       <li><time datetime="2026-10-29">29 Oct 2026</time><span class="kind">Shipped</span><p>Yug 0.1.2 and tested capacity controls to production.</p></li>
       <li><time datetime="2026-10-28">28 Oct 2026</time><span class="kind">Wrote</span><p><a href="notes/one-gpu.html">Eleven model families on one GPU, and the promise we didn’t make</a></p></li>
       <li><time datetime="2026-10-06">6 Oct 2026</time><span class="kind">Opened</span><p><a href="https://github.com/BerriAI/litellm-docs/pull/2111">BerriAI/litellm-docs #2111</a>: Document LITELLM_ACCEPT_ENCODING</p></li>
       <li><time datetime="2026-10-03">3 Oct 2026</time><span class="kind">Shipped</span><p>Made the lab’s public <a href="https://huggingface.co/birlaailabs/yug">Yug</a> the default model in our forecasting API and app.</p></li>
-      <li><time datetime="2026-09-30">30 Sep 2026</time><span class="kind">Measured</span><p>gpt-4o-mini, 8 trials per case: pass^8 = 95%, no flaky cases.</p></li>
+      <li><time datetime="2026-09-30">30 Sep 2026</time><span class="kind">Measured</span><p><span class="nobr">gpt-4o-mini</span>, 8 trials per case: <span class="nobr">pass^8 = 95%</span>, no flaky cases.</p></li>
     </ol>
     <details class="log-more">
       <summary>Earlier entries (8)</summary>
@@ -308,7 +485,7 @@
         <li><time datetime="2026-09-30">30 Sep 2026</time><span class="kind">Wrote</span><p><a href="notes/null-agent-audit.html">An agent that does nothing passed 40% of my benchmark</a></p></li>
         <li><time datetime="2026-09-13">13 Sep 2026</time><span class="kind">Built</span><p>A paired-failure audit for agent fallbacks.</p></li>
         <li><time datetime="2026-08-22">22 Aug 2026</time><span class="kind">Shipped</span><p><a href="https://evalforge-one.vercel.app">EvalForge</a> for real users: sign-in, workspaces, encrypted provider keys.</p></li>
-        <li><time datetime="2026-08-20">20 Aug 2026</time><span class="kind">Measured</span><p>A 20-case agent reliability pilot against gpt-4o-mini.</p></li>
+        <li><time datetime="2026-08-20">20 Aug 2026</time><span class="kind">Measured</span><p>A <span class="nobr">20-case</span> agent reliability pilot against <span class="nobr">gpt-4o-mini</span>.</p></li>
         <li><time datetime="2026-08-02">2 Aug 2026</time><span class="kind">Opened</span><p><a href="https://github.com/BerriAI/litellm/pull/35601">BerriAI/litellm #35601</a>: Stop advertising zstd for streamed responses</p></li>
         <li><time datetime="2026-07-27">27 Jul 2026</time><span class="kind">Released</span><p><a href="https://pypi.org/project/mcplint-cli/0.2.0/">MCPLint 0.2.0</a> on PyPI.</p></li>
         <li><time datetime="2026-07-26">26 Jul 2026</time><span class="kind">Released</span><p><a href="https://pypi.org/project/mcplint-cli/0.1.0/">MCPLint 0.1.0</a> on PyPI.</p></li>
@@ -318,54 +495,21 @@
     <!-- log:end -->
   </section>
 
-  <section class="moments" id="photos" aria-labelledby="photos-title">
-    <div class="section-head">
-      <h2 id="photos-title">Photos</h2>
-      <p>Each one sits at its date on the axis.</p>
-    </div>
-    <div class="m-stage">
-      <div class="m-img">
-        <img src="assets/photos/abg-office-2025-12.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Aditya Birla Group office, December 2025.">
-        <i class="m-timer" aria-hidden="true"></i>
-      </div>
-      <div class="m-cap">
-        <p class="m-date">Dec 2025</p>
-        <p class="m-place">Mumbai</p>
-        <p class="m-text">Christmas at the Aditya Birla Group office.</p>
-        <p class="m-pos"><span class="m-count">1 of 5</span></p>
-      </div>
-    </div>
-    <div class="m-axis-wrap">
-      <div class="m-axis">
-        <svg class="m-leaders" aria-hidden="true"></svg>
-        <i class="m-line"></i><i class="m-future"></i>
-        <div class="m-today"><span>today</span></div>
-        <ol class="m-points" aria-label="Photos by date">
-          <li class="m-point" data-date="2025-12" data-place="Mumbai" data-text="Christmas at the Aditya Birla Group office." data-full="assets/photos/abg-office-2025-12.jpg"><button type="button"><img src="assets/photos/abg-office-2025-12-thumb.jpg" width="96" height="96" loading="lazy" alt="Aditya Birla Group office, December 2025"></button></li>
-          <li class="m-point" data-date="2026-02" data-place="New Delhi" data-text="India AI Impact Summit 2026." data-full="assets/photos/ai-summit-flags-2026-02.jpg"><button type="button"><img src="assets/photos/ai-summit-flags-2026-02-thumb.jpg" width="96" height="96" loading="lazy" alt="India AI Impact Summit, February 2026"></button></li>
-          <li class="m-point" data-date="2026-02" data-place="New Delhi" data-text="At the Meta booth on the summit’s expo floor." data-full="assets/photos/ai-summit-meta-2026-02.jpg"><button type="button"><img src="assets/photos/ai-summit-meta-2026-02-thumb.jpg" width="96" height="96" loading="lazy" alt="Meta booth at the summit, February 2026"></button></li>
-          <li class="m-point" data-date="2026-02" data-place="New Delhi" data-text="With my teammates at the summit." data-full="assets/photos/ai-summit-group-2026-02.jpg"><button type="button"><img src="assets/photos/ai-summit-group-2026-02-thumb.jpg" width="96" height="96" loading="lazy" alt="With teammates at the AI Impact Summit sign, February 2026"></button></li>
-          <li class="m-point" data-date="2026-02" data-place="New Delhi" data-text="India Gate, at night." data-full="assets/photos/india-gate-2026-02.jpg"><button type="button"><img src="assets/photos/india-gate-2026-02-thumb.jpg" width="96" height="96" loading="lazy" alt="India Gate at night, February 2026"></button></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="notes" id="notes" aria-labelledby="notes-title">
-    <div class="section-head">
-      <h2 id="notes-title">Notes</h2>
-      <p>Longer write-ups, with methods and limits.</p>
-    </div>
-    <ol>
-      <li><a href="notes/one-gpu.html">Eleven model families on one GPU, and the promise we didn’t make</a><time datetime="2026-10-28">28 Oct 2026</time></li>
-      <li><a href="notes/null-agent-audit.html">An agent that does nothing passed 40% of my benchmark</a><time datetime="2026-09-30">30 Sep 2026</time></li>
-    </ol>
-  </section>
 </main>
 
-<footer class="frame foot">
-  <p>Mumbai, India · <a href="mailto:akashkokare.in@gmail.com">akashkokare.in@gmail.com</a></p>
-  <p><!-- updated:start -->Updated <time datetime="2026-11-21">21 November 2026</time><!-- updated:end --></p>
+<footer class="footer" id="contact">
+  <div class="frame">
+    <h2>Say hi</h2>
+    <p class="footer-lede">For work on evaluation, forecasting or serving models, email me.</p>
+    <p class="footer-mail"><a href="mailto:akashkokare.in@gmail.com">akashkokare.in@gmail.com</a><button type="button" class="copy" data-copy="akashkokare.in@gmail.com">Copy</button></p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/akashkokare2910">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/akash-kokare13bz">LinkedIn</a></li>
+      <li><a href="Akash_Kokare_AI_Engineer.pdf">CV, PDF</a></li>
+      <li><a href="https://cal.com/akash-kokare/30min">Book 30 minutes</a></li>
+    </ul>
+    <p class="footer-note">Mumbai, India · This page rebuilds itself every morning at 08:00 IST from my public work. · <!-- updated:start -->Updated <time datetime="2026-11-21">21 November 2026</time><!-- updated:end --></p>
+  </div>
 </footer>
 </body>
 </html>
